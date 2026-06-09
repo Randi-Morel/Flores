@@ -7,10 +7,10 @@ import { useAmbientMusic } from './hooks/useAmbientMusic.js';
 
 const client = {
   name: 'Amelia',
-  title: 'Feliz cumpleanos, Amelia',
-  subtitle: 'Hoy el jardin florece para ti.',
+  title: 'Feliz cumpleaños, Amelia',
+  subtitle: 'Hoy el jardín florece para ti.',
   letter:
-    'Que este nuevo ano llegue con luz, calma, risas bonitas y momentos que se sientan hechos a tu medida. Esta pequena experiencia es una flor digital para recordarte lo especial que eres.',
+    'Que este nuevo año llegue con luz, calma, risas bonitas y momentos que se sientan hechos a tu medida. Esta pequeña experiencia es una flor digital para recordarte lo especial que eres.',
 };
 
 export default function App() {
@@ -44,7 +44,11 @@ export default function App() {
   return (
     <main className="experience-shell">
       <div className="canvas-wrap" aria-hidden="true">
-        <Canvas camera={{ position: [0, 2.2, 8], fov: 42 }} dpr={[1, 2]}>
+        <Canvas
+          camera={{ position: [0, 2.2, 8], fov: 42 }}
+          dpr={[1, 1.25]}
+          gl={{ antialias: false, powerPreference: 'high-performance' }}
+        >
           <Suspense fallback={null}>
             <Scene uiState={uiState} />
           </Suspense>
@@ -58,7 +62,7 @@ export default function App() {
           animate={{ opacity: started ? 1 : 0.74, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Jardin interactivo
+          Jardín interactivo
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
@@ -87,7 +91,7 @@ export default function App() {
                 Abrir carta
               </button>
               <button className="ghost-btn" onClick={toggleMusic}>
-                {musicOn ? 'Pausar musica' : 'Activar musica'}
+                {musicOn ? 'Pausar música' : 'Activar música'}
               </button>
             </>
           )}
@@ -111,10 +115,10 @@ export default function App() {
               transition={{ duration: 0.7 }}
             >
               <span>Una sorpresa para Amelia</span>
-              <h2>Haz florecer el jardin</h2>
+              <h2>Haz florecer el jardín</h2>
               <p>
-                Toca comenzar para activar la camara, las flores, las particulas
-                y una musica suave.
+                Toca comenzar para activar la cámara, las flores, las partículas
+                y una música suave.
               </p>
               <button className="primary-btn wide" onClick={beginExperience}>
                 Comenzar
@@ -149,7 +153,7 @@ export default function App() {
               <p className="letter-kicker">Carta digital</p>
               <h2>Amelia,</h2>
               <p>{client.letter}</p>
-              <strong>Con carino, tu jardin de flores.</strong>
+              <strong>Con cariño, tu jardín de flores.</strong>
             </motion.div>
           </motion.aside>
         )}

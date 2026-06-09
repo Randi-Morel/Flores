@@ -1,7 +1,7 @@
 {
   "name": "flores",
   "version": "1.0.0",
-  "description": "Landing interactiva de cumpleanos con flores 3D para Amelia.",
+  "description": "Landing interactiva de cumpleaños con flores 3D para Amelia.",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
@@ -15,9 +15,7 @@
   "dependencies": {
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",
-    "@react-three/postprocessing": "^3.0.4",
     "framer-motion": "^12.40.0",
-    "postprocessing": "^6.39.1",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "three": "^0.184.0",

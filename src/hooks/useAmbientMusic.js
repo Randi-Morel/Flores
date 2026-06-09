@@ -1,6 +1,9 @@
 import { useCallback, useRef } from 'react';
 
 const notes = [261.63, 329.63, 392, 523.25, 440, 392, 329.63, 349.23];
+const NOTE_INTERVAL_MS = 560;
+const NOTE_DURATION = 0.74;
+const LOOP_DELAY_MS = notes.length * NOTE_INTERVAL_MS;
 
 export function useAmbientMusic() {
   const contextRef = useRef(null);
@@ -40,7 +43,11 @@ export function useAmbientMusic() {
     gain.connect(context.destination);
     oscillator.start(when);
     oscillator.stop(when + duration + 0.1);
-    nodesRef.current.push(oscillator, gain, filter);
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      filter.disconnect();
+      gain.disconnect();
+    };
   }, []);
 
   const start = useCallback(async () => {
@@ -58,10 +65,10 @@ export function useAmbientMusic() {
     const scheduleLoop = () => {
       const startAt = context.currentTime + 0.05;
       notes.forEach((note, index) => {
-        playNote(context, note, startAt + index * 0.42, 0.86);
+        playNote(context, note, startAt + index * (NOTE_INTERVAL_MS / 1000), NOTE_DURATION);
       });
 
-      const timer = window.setTimeout(scheduleLoop, notes.length * 420);
+      const timer = window.setTimeout(scheduleLoop, LOOP_DELAY_MS);
       timersRef.current.push(timer);
     };
 

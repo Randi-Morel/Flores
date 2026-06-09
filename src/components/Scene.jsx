@@ -1,5 +1,4 @@
 import { Float, Stars } from '@react-three/drei';
-import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import { useFrame } from '@react-three/fiber';
 import React from 'react';
 import { useMemo, useRef } from 'react';
@@ -7,6 +6,7 @@ import * as THREE from 'three';
 
 function CameraRig({ started, letterOpen }) {
   const target = useMemo(() => new THREE.Vector3(0, 1.2, 0), []);
+  const desired = useMemo(() => new THREE.Vector3(), []);
 
   useFrame(({ camera, clock }) => {
     const t = clock.elapsedTime;
@@ -14,7 +14,7 @@ function CameraRig({ started, letterOpen }) {
     const height = letterOpen ? 2.9 : started ? 2.25 : 2.55;
     const speed = started ? 0.17 : 0.06;
 
-    const desired = new THREE.Vector3(
+    desired.set(
       Math.sin(t * speed) * radius,
       height + Math.sin(t * 0.45) * 0.18,
       Math.cos(t * speed) * radius,
@@ -59,7 +59,7 @@ function Petal({ color, index, started }) {
       position={[Math.cos(angle) * 0.38, 1.15, Math.sin(angle) * 0.38]}
       rotation={[0.35, -angle, 0.2]}
     >
-      <sphereGeometry args={[1, 24, 12]} />
+      <sphereGeometry args={[1, 12, 6]} />
       <meshStandardMaterial
         color={color}
         roughness={0.42}
@@ -87,15 +87,15 @@ function Flower({ position, scale = 1, color = '#ff7aa8', started, delay = 0 }) 
   return (
     <group ref={group} position={position}>
       <mesh position={[0, 0.55, 0]}>
-        <cylinderGeometry args={[0.035, 0.055, 1.12, 12]} />
+        <cylinderGeometry args={[0.035, 0.055, 1.12, 8]} />
         <meshStandardMaterial color="#62c36f" roughness={0.68} />
       </mesh>
       <mesh position={[0.16, 0.52, 0]} rotation={[0.3, 0, -0.85]}>
-        <sphereGeometry args={[0.18, 16, 8]} />
+        <sphereGeometry args={[0.18, 10, 6]} />
         <meshStandardMaterial color="#5bbd68" roughness={0.72} />
       </mesh>
       <mesh position={[0, 1.15, 0]}>
-        <sphereGeometry args={[0.16, 24, 16]} />
+        <sphereGeometry args={[0.16, 12, 8]} />
         <meshStandardMaterial color="#ffd166" emissive="#ffbd4a" emissiveIntensity={0.25} />
       </mesh>
       {Array.from({ length: 8 }).map((_, index) => (
@@ -128,7 +128,7 @@ function FlowerGarden({ started }) {
 
 function MagicParticles({ started, letterOpen }) {
   const ref = useRef();
-  const particleCount = 900;
+  const particleCount = 360;
   const positions = useMemo(() => {
     const data = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i += 1) {
@@ -206,7 +206,7 @@ function FloatingWish({ started }) {
 function Ground() {
   return (
     <mesh position={[0, -1.16, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-      <circleGeometry args={[5.2, 96]} />
+      <circleGeometry args={[5.2, 48]} />
       <meshStandardMaterial color="#241526" roughness={0.88} metalness={0.04} />
     </mesh>
   );
@@ -217,15 +217,11 @@ export function Scene({ uiState }) {
     <>
       <Lights />
       <CameraRig started={uiState.started} letterOpen={uiState.letterOpen} />
-      <Stars radius={80} depth={32} count={1600} factor={4} saturation={0.4} fade speed={0.35} />
+      <Stars radius={60} depth={24} count={520} factor={4} saturation={0.35} fade speed={0.22} />
       <Ground />
       <FlowerGarden started={uiState.started} />
       <FloatingWish started={uiState.started} />
       <MagicParticles started={uiState.started} letterOpen={uiState.letterOpen} />
-      <EffectComposer>
-        <Bloom intensity={0.55} luminanceThreshold={0.25} luminanceSmoothing={0.4} />
-        <Vignette eskil={false} offset={0.24} darkness={0.72} />
-      </EffectComposer>
     </>
   );
 }
